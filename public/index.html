@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X99 Nebar Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>X99 NEBAR</h2>
+    <p>Dashboard</p>
+    <nav>
+      <a href="#">Overview</a>
+      <a href="#">Bot Manager</a>
+      <a href="#">Auto Reply</a>
+      <a href="#">Auto Send</a>
+      <a href="#">Server Browser</a>
+      <a href="#">Webhook Creator</a>
+      <a href="#">Bot Status</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Dashboard</h1>
+      <span>Control Panel</span>
+    </header>
+
+    <section class="welcome">
+      <h2>Welcome to X99 Nebar</h2>
+      <p>Manage your Discord bots in one place.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Bot Manager</h3>
+        <p>Manage official Discord bots.</p>
+      </div>
+      <div class="card">
+        <h3>Auto Reply</h3>
+        <p>Configure automatic replies.</p>
+      </div>
+      <div class="card">
+        <h3>Auto Send</h3>
+        <p>Configure scheduled messages.</p>
+      </div>
+      <div class="card">
+        <h3>Bot Status</h3>
+        <p id="status">Checking...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    fetch("/api/status")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("status").textContent =
+          data.online ? "Dashboard Online" : "Offline";
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Offline";
+      });
+  </script>
+</body>
+</html>
