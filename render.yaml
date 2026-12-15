@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: x99-nebar
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
