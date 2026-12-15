@@ -1,0 +1,13 @@
+{
+  "name": "x99-nebar",
+  "version": "1.0.0",
+  "description": "X99 Nebar Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "express": "^5.1.0"
+  }
+}
